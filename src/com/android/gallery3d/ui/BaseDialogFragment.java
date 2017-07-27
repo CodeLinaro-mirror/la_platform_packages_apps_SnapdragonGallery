@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2017, The Linux Foundation. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
@@ -26,34 +26,32 @@
  * OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
  * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
+package com.android.gallery3d.ui;
 
-package com.android.gallery3d.filtershow.filters;
+import android.support.v4.app.DialogFragment;
+import android.support.v4.app.FragmentManager;
+import android.support.v4.app.FragmentTransaction;
 
-import com.android.gallery3d.filtershow.editors.EditorDualCamSketch;
+public class BaseDialogFragment extends DialogFragment {
 
-
-public class FilterDualCamSketchRepresentation extends FilterDualCamBasicRepresentation {
-    private static final String LOGTAG = "FilterDualCamSketchRepresentation";
-
-    public FilterDualCamSketchRepresentation(String name, int nameResId) {
-        super(name, 0, 0, 0);
-        setFilterType(FilterRepresentation.TYPE_DUALCAM);
-        setFilterClass(ImageFilterDualCamSketch.class);
-        setEditorId(EditorDualCamSketch.ID);
-        setTextId(nameResId);
-        setShowParameterValue(false);
+    @Override
+    public void show(FragmentManager manager, String tag) {
+        try {
+            super.show(manager, tag);
+        } catch(IllegalStateException e) {
+            FragmentTransaction transaction = manager.beginTransaction();
+            transaction.add(this, tag);
+            transaction.commitAllowingStateLoss();
+        }
     }
 
     @Override
-    public FilterRepresentation copy() {
-        FilterDualCamSketchRepresentation representation =
-                new FilterDualCamSketchRepresentation(getName(), 0);
-        copyAllParameters(representation);
-        return representation;
-    }
-
-    @Override
-    public String toString() {
-        return "dualcam - point: " + getPoint().toString();
+    public int show(FragmentTransaction transaction, String tag) {
+        try {
+            return super.show(transaction, tag);
+        } catch (IllegalStateException e) {
+            transaction.add(this, tag);
+            return transaction.commitAllowingStateLoss();
+        }
     }
 }

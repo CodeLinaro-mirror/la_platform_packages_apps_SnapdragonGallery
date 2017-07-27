@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
@@ -32,11 +32,12 @@ package com.android.gallery3d.filtershow.ui;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
-import android.support.v4.app.DialogFragment;
+
+import com.android.gallery3d.ui.BaseDialogFragment;
 
 import org.codeaurora.gallery.R;
 
-public class AlertMsgDialog extends DialogFragment {
+public class AlertMsgDialog extends BaseDialogFragment {
     private int mTitleId;
     private int mMessageId;
 
