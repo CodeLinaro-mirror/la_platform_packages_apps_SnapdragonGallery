@@ -255,7 +255,7 @@ public class MovieActivity extends AbstractPermissionActivity {
             @Override
             public void onPrepared(MediaPlayer mp) {
                 mPlayer.onPrepared(mp);
-                initEffects(mp.getAudioSessionId());
+                //initEffects(mp.getAudioSessionId());
             }
         });
     }
