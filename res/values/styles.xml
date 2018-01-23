@@ -33,7 +33,7 @@
         <item name="android:actionOverflowButtonStyle">@style/WhiteOverflow</item>
         <item name="android:logo">@android:color/transparent</item>
     </style>
-    <style name="Theme.FilterShow" parent="Theme.Gallery">
+    <style name="Theme.FilterShow" parent="android:Theme.Holo.Light.DarkActionBar">
         <item name="android:windowBackground">@null</item>
         <item name="android:actionBarStyle">@style/FilterShowActionBar</item>
         <item name="android:toolbarStyle">@style/FilterShowToolbar</item>
