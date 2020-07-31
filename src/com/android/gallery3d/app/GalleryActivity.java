@@ -43,6 +43,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
@@ -112,6 +113,7 @@ public final class GalleryActivity extends AbstractGalleryActivity implements On
                     WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
         }
 
+        requestWindowFeature(Window.FEATURE_OPTIONS_PANEL);
         setContentView(R.layout.gallery_main);
         initView();
 
